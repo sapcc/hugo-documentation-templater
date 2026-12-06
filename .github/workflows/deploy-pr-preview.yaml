@@ -22,7 +22,7 @@ env:
   PR_NUMBER: ${{ github.event.pull_request.number }}
 
 jobs:
-  build-hugo-128:
+  build-hugo-156:
     runs-on: [ubuntu-latest]
     if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
@@ -34,8 +34,11 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
         with:
-          hugo-version: "0.128.0"
+          hugo-version: "0.156.0"
           extended: true
+
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
 
       - name: Install postcss-cli and autoprefixer
         run: "npm install postcss-cli autoprefixer"
@@ -98,7 +101,7 @@ jobs:
           path: latest
 
   deploy:
-    needs: [build-hugo-128, build-hugo-latest]
+    needs: [build-hugo-156, build-hugo-latest]
     runs-on: [ubuntu-latest]
     if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     env:
@@ -127,7 +130,7 @@ jobs:
       - name: Generate index.html for Deployed Apps
         run: |
           echo "<!DOCTYPE html><head><title>PR Preview</title></head><html><body><h1>Deployed Hugo Templater for PR ${GITHUB_HEAD_REF}</h1><ul>" > ${{ env.DEPLOY_PATH }}/index.html
-          echo "<li><a href='./custom/index.html' target="_blank">Hugo ${HUGO_VERSION}</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
+          echo "<li><a href='./custom/index.html' target="_blank">Hugo 0.156.0</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
           echo "<li><a href='./latest/index.html' target="_blank">Hugo latest</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
           echo "</ul></body></html>" >> ${{ env.DEPLOY_PATH }}/index.html
 

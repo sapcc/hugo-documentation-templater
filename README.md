@@ -16,13 +16,24 @@ Documentation page:
 
 Check out this documentation templater in action with its Markdown helpers, tools, and extensions at the following [link](https://sapcc.github.io/hugo-documentation-templater/).
 
-## 🚨 Major Upgrade to V3 🚨
+## 🚨 Major Upgrade to V4 🚨
 
-**⚠️ Attention:** This release requires **Hugo v0.128** or higher. Running it with an older version is not supported and will not work with v3. This release introduces support for BPMN diagrams and numerous improvements and bug fixes.
+**⚠️ Attention:** This release requires **Hugo v0.156** or higher. Running it with an older version is not supported and will not work with v4.
 
-Please see [Upgrade to V3](#upgrade-to-v3) for detailed instructions on how to upgrade your site to v3.
+Please see [Upgrade to V4](#upgrade-to-v4) for detailed instructions on how to upgrade your site to v4.
 
 ## Release Notes
+
+### V4
+
+- Upgraded Docsy to v0.15.0 and bumped minimum Hugo version to v0.156.0 to fix `.Site.AllPages` removal in Hugo v0.156+.
+- Fixed mermaid diagrams rendering tiny/broken in fullscreen overlay — diagrams now re-render at full overlay size.
+- Fixed BPMN and mermaid shortcodes generating duplicate container IDs when the same diagram appears more than once on a page.
+- Fixed variable collisions when multiple BPMN shortcodes appear on the same page.
+- Pinned Mermaid CDN to v11 and migrated from deprecated `mermaid.init()` to `mermaid.run()`.
+- Improved BPMN shortcode JS quality and error handling.
+
+### V3
 
 - Introduces support for BPMN diagrams. For more details, refer to the [diagrams section](https://sapcc.github.io/hugo-documentation-templater/docs/markdown-helpers/#diagrams).
 - Removed deprecated code to maintain compatibility with Hugo versions v0.128 and higher.
@@ -74,7 +85,7 @@ The Go `<module path>` should resolve to a valid VCS (Version Control System) re
 To add the templater (`hugo-documentation-templater`) module as a dependency, use the following command:
 
 ```
-hugo mod get github.com/sapcc/hugo-documentation-templater/v3@v3.1.1
+hugo mod get github.com/sapcc/hugo-documentation-templater/v4@v4.0.0
 ```
 
 If you are developing this module locally, add the following configuration to your go.mod file to redirect to your local folder:
@@ -83,11 +94,11 @@ If you are developing this module locally, add the following configuration to yo
 module github.com/me/my-docu-site
 
 // just for local dev add this line (adjust to your folder location)!
-replace github.com/sapcc/hugo-documentation-templater/v3 => /Users/d063222/Documents/sap/cc/hugo-documentation-templater
+replace github.com/sapcc/hugo-documentation-templater/v4 => /Users/d063222/Documents/sap/cc/hugo-documentation-templater
 
 go 1.24
 
-require github.com/sapcc/hugo-documentation-templater/v3 v3.1.1 // indirect
+require github.com/sapcc/hugo-documentation-templater/v4 v4.0.0 // indirect
 ```
 
 ### Update the Hugo Config to Import the Templater
@@ -115,16 +126,16 @@ menu:
 module:
   hugoVersion:
     extended: true
-    min: 0.73.0
+    min: 0.156.0
   imports:
-    - path: github.com/sapcc/hugo-documentation-templater/v3
+    - path: github.com/sapcc/hugo-documentation-templater/v4
       disable: false
 ```
 
 ### Start Hugo Server
 
 ```
-hugo server --disableFastRender --ignoreCache
+hugo server --disableFastRender --ignoreCache --contentDir ./internal
 ```
 
 The `--disableFastRender` enables full re-renders on changes.
@@ -454,6 +465,34 @@ npm install --save-dev postcss-cli
 https://www.dinofizzotti.com/blog/2017-05-01-adding-hugo-version-and-commit-information-to-a-status-page/
 https://sizeof.cat/post/git-info-on-a-hugo-static-website/
 
+### Upgrade to V4
+
+1. Update Hugo to v0.156.0 or higher:
+
+```bash
+brew upgrade hugo
+```
+
+2. Update the hugo-documentation-templater module version:
+
+```bash
+hugo mod get github.com/sapcc/hugo-documentation-templater/v4@v4.0.0
+```
+
+3. Update the `config.yaml` file to include the new module path and minimum Hugo version:
+
+```yaml
+...
+module:
+  hugoVersion:
+    extended: true
+    min: 0.156.0
+  imports:
+  ...
+    - path: github.com/sapcc/hugo-documentation-templater/v4
+      disable: false
+```
+
 ### Upgrade to V3
 
 1. Update the hugo version:
@@ -465,7 +504,7 @@ brew upgrade hugo
 2. Update the hugo-documentation-templater module version:
 
 ```bash
-hugo mod get github.com/sapcc/hugo-documentation-templater/v3@v3.1.1
+hugo mod get github.com/sapcc/hugo-documentation-templater/v4@v4.0.0
 ```
 
 3. Update the `config.yaml` file to include the new module path and if not yet change the hugo version to 0.128.0:
@@ -478,7 +517,7 @@ module:
     min: 0.128.0
   imports:
   ...
-    - path: github.com/sapcc/hugo-documentation-templater/v3
+    - path: github.com/sapcc/hugo-documentation-templater/v4
       disable: false
 ```
 

@@ -23,19 +23,9 @@ document.addEventListener("DOMContentLoaded", function () {
     closeBtn.addEventListener("click", closeOverlay)
     overlay.appendChild(closeBtn)
 
-    // Clone wrapper content
-    const contentClone = wrapper.cloneNode(true)
-
-    // remove open trigger from cloned content
-    contentClone
-      .querySelectorAll(".js-fullviewmode-open")
-      .forEach((el) => el.remove())
-
     // Wrap content to inherit Docsy typography/colors
     const contentWrapper = document.createElement("div")
     contentWrapper.className = "td-content"
-    contentWrapper.appendChild(contentClone)
-
     overlay.appendChild(contentWrapper)
 
     // Click outside content to close
@@ -56,7 +46,29 @@ document.addEventListener("DOMContentLoaded", function () {
     openLink.addEventListener("click", (e) => {
       e.preventDefault()
       e.stopPropagation()
+
+      // Rebuild the clone fresh each open so mermaid re-renders at overlay size
+      contentWrapper.innerHTML = ""
+      const contentClone = wrapper.cloneNode(true)
+      contentClone.querySelectorAll(".js-fullviewmode-open").forEach((el) => el.remove())
+
+      // Restore raw diagram source into cloned .mermaid elements so mermaid
+      // re-renders them instead of copying the already-rendered SVG
+      const clonedMermaids = contentClone.querySelectorAll(".mermaid")
+      clonedMermaids.forEach((el) => {
+        const src = el.getAttribute("data-diagram-source")
+        if (src) {
+          el.removeAttribute("data-processed")
+          el.innerHTML = src
+        }
+      })
+
+      contentWrapper.appendChild(contentClone)
       overlay.style.display = "block"
+
+      if (typeof mermaid !== "undefined" && clonedMermaids.length > 0) {
+        mermaid.init(undefined, clonedMermaids)
+      }
     })
   })
 })

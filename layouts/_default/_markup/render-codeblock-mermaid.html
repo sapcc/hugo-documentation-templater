@@ -1,5 +1,5 @@
 {{/* vim: set filetype=gohtmltmpl shiftwidth=2 tabstop=2 : */}}
-<div class="mermaid">
+<div class="mermaid" data-diagram-source="{{- .Inner | htmlEscape -}}">
   {{- .Inner | safeHTML }}
 </div>
 {{ .Page.Store.Set "hasMermaid" true }}

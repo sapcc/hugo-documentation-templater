@@ -18,7 +18,7 @@ Check out this documentation templater in action with its Markdown helpers, tool
 
 ## 🚨 Major Upgrade to V4 🚨
 
-**⚠️ Attention:** This release requires **Hugo v0.160.1** or higher. Running it with an older version is not supported and will not work with v4.
+**⚠️ Attention:** This release requires **Hugo v0.156** or higher. Running it with an older version is not supported and will not work with v4.
 
 Please see [Upgrade to V4](#upgrade-to-v4) for detailed instructions on how to upgrade your site to v4.
 
@@ -26,7 +26,7 @@ Please see [Upgrade to V4](#upgrade-to-v4) for detailed instructions on how to u
 
 ### V4
 
-- Upgraded Docsy to v0.18.1 and bumped minimum Hugo version to v0.160.1 to fix `.Site.AllPages` removal in Hugo v0.156+.
+- Upgraded Docsy to v0.15.0, bumped minimum Hugo version to v0.156.0, and overrode the offline search template to fix `.Site.AllPages` removal in Hugo v0.156+.
 - Fixed mermaid diagrams rendering tiny/broken in fullscreen overlay — diagrams now re-render at full overlay size.
 - Fixed BPMN and mermaid shortcodes generating duplicate container IDs when the same diagram appears more than once on a page.
 - Fixed variable collisions when multiple BPMN shortcodes appear on the same page.
@@ -126,7 +126,7 @@ menu:
 module:
   hugoVersion:
     extended: true
-    min: 0.160.1
+    min: 0.156.0
   imports:
     - path: github.com/sapcc/hugo-documentation-templater/v4
       disable: false
@@ -467,7 +467,7 @@ https://sizeof.cat/post/git-info-on-a-hugo-static-website/
 
 ### Upgrade to V4
 
-1. Update Hugo to v0.160.1 or higher:
+1. Update Hugo to v0.156.0 or higher:
 
 ```bash
 brew upgrade hugo
@@ -486,7 +486,7 @@ hugo mod get github.com/sapcc/hugo-documentation-templater/v4@v4.0.0
 module:
   hugoVersion:
     extended: true
-    min: 0.160.1
+    min: 0.156.0
   imports:
   ...
     - path: github.com/sapcc/hugo-documentation-templater/v4

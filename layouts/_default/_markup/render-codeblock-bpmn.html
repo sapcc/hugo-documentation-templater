@@ -20,16 +20,18 @@
     id="{{- $containerId -}}"
     style="height: {{ $height }}px;"
   ></div>
-  <script type="module">
-    const containerId = "#{{ $containerId }}"
-    const viewer = new BpmnJS({ container: containerId })
-    try {
-      await viewer.importXML(`{{ .Inner | safeJS }}`)
-      const canvas = viewer.get("canvas")
-      canvas.zoom("fit-viewport")
-    } catch (err) {
-      console.error("could not import BPMN 2.0 diagram for container", containerId, err)
-    }
+  <script>
+    (async () => {
+      const containerId = "#{{ $containerId }}"
+      const viewer = new BpmnJS({ container: containerId })
+      try {
+        await viewer.importXML(`{{ .Inner | safeJS }}`)
+        const canvas = viewer.get("canvas")
+        canvas.zoom("fit-viewport")
+      } catch (err) {
+        console.error("could not import BPMN 2.0 diagram for container", containerId, err)
+      }
+    })()
   </script>
 </div>
 {{- .Page.Store.Set "hasBpmn" true -}}

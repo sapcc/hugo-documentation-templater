@@ -30,6 +30,7 @@
 {{- end -}}
 
 {{- $id := printf "%s-%d" ($file | md5) .Ordinal -}}
+{{- $containerId := printf "canvas-bpmn-%s" $id -}}
 
 <div class="bpmn">
   <div class="bpmn-full-screen-link">
@@ -45,12 +46,12 @@
   </div>
   <div
     class="bpmn-diagram"
-    id="canvas-bpmn-{{ $id }}"
+    id="{{- $containerId -}}"
     style="height: {{ $height }}px;"
   ></div>
   <script>
     (() => {
-      const containerId = "#canvas-bpmn-{{ $id }}"
+      const containerId = "#{{- $containerId -}}"
       const diagramUrl = "{{ $file }}"
       const viewer = new BpmnJS({ container: containerId })
       async function openDiagram(bpmnXML) {

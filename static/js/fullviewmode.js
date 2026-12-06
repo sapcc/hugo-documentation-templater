@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const src = el.getAttribute("data-diagram-source")
         if (src) {
           el.removeAttribute("data-processed")
-          el.innerHTML = src
+          el.textContent = src
         }
       })
 
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
       overlay.style.display = "block"
 
       if (typeof mermaid !== "undefined" && clonedMermaids.length > 0) {
-        mermaid.init(undefined, clonedMermaids)
+        mermaid.run({ nodes: clonedMermaids })
       }
     })
   })

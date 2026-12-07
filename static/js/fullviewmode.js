@@ -51,6 +51,8 @@ document.addEventListener("DOMContentLoaded", function () {
       contentWrapper.innerHTML = ""
       const contentClone = wrapper.cloneNode(true)
       contentClone.querySelectorAll(".js-fullviewmode-open").forEach((el) => el.remove())
+      // Remove cloned source scripts to avoid duplicate IDs in the DOM.
+      contentClone.querySelectorAll('script[type="application/json"][id^="mermaid-src-"]').forEach((el) => el.remove())
 
       // Restore raw diagram source into cloned .mermaid elements so mermaid
       // re-renders them instead of copying the already-rendered SVG.
@@ -74,6 +76,10 @@ document.addEventListener("DOMContentLoaded", function () {
           src = parsed.src
         } catch (e) {
           console.error("JSON.parse failed for", sourceId, e)
+          return
+        }
+        if (typeof src !== "string" || src === "") {
+          console.warn("mermaid source missing or empty for", sourceId)
           return
         }
         const fresh = document.createElement("div")

@@ -22,7 +22,7 @@
   ></div>
   <script>
     (async () => {
-      const containerId = "#{{ $containerId }}"
+      const containerId = "#{{- $containerId -}}"
       const viewer = new BpmnJS({ container: containerId })
       try {
         await viewer.importXML(`{{ .Inner | safeJS }}`)

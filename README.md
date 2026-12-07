@@ -504,7 +504,7 @@ brew upgrade hugo
 2. Update the hugo-documentation-templater module version:
 
 ```bash
-hugo mod get github.com/sapcc/hugo-documentation-templater/v4@v4.0.0
+hugo mod get github.com/sapcc/hugo-documentation-templater/v3@v3.1.1
 ```
 
 3. Update the `config.yaml` file to include the new module path and if not yet change the hugo version to 0.128.0:
@@ -517,7 +517,7 @@ module:
     min: 0.128.0
   imports:
   ...
-    - path: github.com/sapcc/hugo-documentation-templater/v4
+    - path: github.com/sapcc/hugo-documentation-templater/v3
       disable: false
 ```
 

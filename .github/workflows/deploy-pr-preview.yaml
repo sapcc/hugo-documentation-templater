@@ -131,8 +131,8 @@ jobs:
       - name: Generate index.html for Deployed Apps
         run: |
           echo "<!DOCTYPE html><head><title>PR Preview</title></head><html><body><h1>Deployed Hugo Templater for PR ${GITHUB_HEAD_REF}</h1><ul>" > ${{ env.DEPLOY_PATH }}/index.html
-          echo "<li><a href='./custom/index.html' target="_blank">Hugo ${{ env.HUGO_MIN_VERSION }}</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
-          echo "<li><a href='./latest/index.html' target="_blank">Hugo latest</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
+          echo "<li><a href='./custom/index.html' target='_blank'>Hugo ${{ env.HUGO_MIN_VERSION }}</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
+          echo "<li><a href='./latest/index.html' target='_blank'>Hugo latest</a></li>" >> ${{ env.DEPLOY_PATH }}/index.html
           echo "</ul></body></html>" >> ${{ env.DEPLOY_PATH }}/index.html
 
       - uses: rossjrw/pr-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1.8.1

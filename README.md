@@ -94,7 +94,7 @@ If you are developing this module locally, add the following configuration to yo
 module github.com/me/my-docu-site
 
 // just for local dev add this line (adjust to your folder location)!
-replace github.com/sapcc/hugo-documentation-templater/v4 => /Users/d063222/Documents/sap/cc/hugo-documentation-templater
+replace github.com/sapcc/hugo-documentation-templater/v4 => /path/to/hugo-documentation-templater
 
 go 1.24
 

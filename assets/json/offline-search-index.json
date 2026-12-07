@@ -1,4 +1,5 @@
 {{- $index := slice -}}
+{{- /* .Site.Pages replaces the removed .Site.AllPages (Hugo v0.156+). */ -}}
 {{- range where .Site.Pages ".Params.exclude_search" "!=" true -}}
 {{- /* We have to apply `htmlUnescape` again after `truncate` because `truncate` applies `html.EscapeString` if the argument is not HTML. */ -}}
 {{- /* Individual taxonomies can be added in the next line by add '"taxonomy-name" (.Params.taxonomy-name | default "")' to the dict (as seen for categories and tags). */ -}}

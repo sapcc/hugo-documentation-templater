@@ -8,7 +8,7 @@
   })
 
   document.addEventListener("DOMContentLoaded", () => {
-    mermaid.run()
+    mermaid.run().catch((err) => console.error("mermaid.run failed:", err))
   })
 </script>
 {{ end }}

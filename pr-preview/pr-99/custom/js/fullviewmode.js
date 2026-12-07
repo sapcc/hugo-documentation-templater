@@ -88,6 +88,9 @@ document.addEventListener("DOMContentLoaded", function () {
         el.replaceWith(fresh)
       })
 
+      // Re-query after replacements. Elements where source lookup failed are
+      // left as already-rendered divs with data-processed set by mermaid, so
+      // mermaid.run() skips them harmlessly.
       const freshMermaids = [...contentClone.querySelectorAll(".mermaid")]
 
       contentWrapper.appendChild(contentClone)

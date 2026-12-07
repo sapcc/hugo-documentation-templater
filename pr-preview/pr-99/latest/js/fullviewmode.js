@@ -53,21 +53,38 @@ document.addEventListener("DOMContentLoaded", function () {
       contentClone.querySelectorAll(".js-fullviewmode-open").forEach((el) => el.remove())
 
       // Restore raw diagram source into cloned .mermaid elements so mermaid
-      // re-renders them instead of copying the already-rendered SVG
-      const clonedMermaids = contentClone.querySelectorAll(".mermaid")
+      // re-renders them instead of copying the already-rendered SVG.
+      // Source is stored in a <script type="application/json"> referenced by
+      // data-source-id to survive HTML attribute newline normalization.
+      const clonedMermaids = [...contentClone.querySelectorAll(".mermaid")]
       clonedMermaids.forEach((el) => {
-        const src = el.getAttribute("data-diagram-source")
-        if (src) {
-          el.removeAttribute("data-processed")
-          el.textContent = src
+        const sourceId = el.getAttribute("data-source-id")
+        const sourceScript = sourceId ? document.getElementById(sourceId) : null
+        if (!sourceScript) return
+        let src
+        try {
+          let parsed = JSON.parse(sourceScript.textContent)
+          if (typeof parsed === "string") parsed = JSON.parse(parsed)
+          src = parsed.src
+        } catch (e) {
+          console.error("JSON.parse failed for", sourceId, e)
+          return
         }
+        const fresh = document.createElement("div")
+        fresh.className = "mermaid"
+        fresh.textContent = src
+        el.replaceWith(fresh)
       })
+
+      const freshMermaids = [...contentClone.querySelectorAll(".mermaid")]
 
       contentWrapper.appendChild(contentClone)
       overlay.style.display = "block"
 
-      if (typeof mermaid !== "undefined" && clonedMermaids.length > 0) {
-        mermaid.run({ nodes: clonedMermaids })
+      if (typeof mermaid !== "undefined" && freshMermaids.length > 0) {
+        mermaid.run({ nodes: [...freshMermaids] }).catch((err) => {
+          console.error("mermaid.run failed:", err)
+        })
       }
     })
   })

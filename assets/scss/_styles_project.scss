@@ -30,8 +30,9 @@ footer {
   border: 1px solid var(--color-button-default-border);
   color: var(--color-button-default-text);
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
-    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
 
   font-weight: 700;
   padding-top: 0.375rem;
@@ -387,6 +388,14 @@ footer {
 }
 
 // mermaid diagram
+pre.mermaid {
+  background-color: var(--color-white);
+  border: none;
+  padding: 0;
+  display: block;
+  clear: both;
+}
+
 .mermaid > svg {
   background-color: var(--color-white);
 }

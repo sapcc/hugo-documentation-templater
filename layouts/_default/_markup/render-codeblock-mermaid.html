@@ -1,5 +1,6 @@
 {{/* vim: set filetype=gohtmltmpl shiftwidth=2 tabstop=2 : */}}
-<div class="mermaid" data-diagram-source="{{- .Inner | htmlEscape -}}">
+<div class="mermaid" data-source-id="mermaid-src-{{ .Ordinal }}">
   {{- .Inner | safeHTML }}
 </div>
+<script type="application/json" id="mermaid-src-{{ .Ordinal }}">{{ dict "src" .Inner | jsonify }}</script>
 {{ .Page.Store.Set "hasMermaid" true }}

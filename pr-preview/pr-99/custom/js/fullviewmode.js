@@ -56,6 +56,10 @@ document.addEventListener("DOMContentLoaded", function () {
       // re-renders them instead of copying the already-rendered SVG.
       // Source is stored in a <script type="application/json"> referenced by
       // data-source-id to survive HTML attribute newline normalization.
+      //
+      // Note: BPMN diagrams are intentionally not handled here. The BPMN
+      // shortcode opens fullscreen via its own viewer.html page in a new tab
+      // and does not use this overlay at all.
       const clonedMermaids = [...contentClone.querySelectorAll(".mermaid")]
       clonedMermaids.forEach((el) => {
         const sourceId = el.getAttribute("data-source-id")
@@ -63,6 +67,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!sourceScript) return
         let src
         try {
+          // Hugo double-encodes jsonify output inside <script> tags, producing
+          // a JSON string wrapping the object — parse twice to unwrap it.
           let parsed = JSON.parse(sourceScript.textContent)
           if (typeof parsed === "string") parsed = JSON.parse(parsed)
           src = parsed.src

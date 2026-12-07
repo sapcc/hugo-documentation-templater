@@ -9,7 +9,8 @@ params:
     # disables search bar on the left navigation
     sidebar_search_disable: true
     sidebar_menu_foldable: true
-    showLightDarkModeMenu: true  
+    showLightDarkModeMenu: true
+    navbar_theme: dark
 
 markup:
   goldmark:

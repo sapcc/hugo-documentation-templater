@@ -493,6 +493,20 @@ module:
       disable: false
 ```
 
+4. Install Dart Sass (required for local builds — v4 uses Docsy v0.15 which needs Dart Sass):
+
+```bash
+brew install dart-sass
+```
+
+5. Clean the cache and tidy the modules:
+
+```bash
+hugo mod clean
+hugo mod tidy
+rm -rf public
+```
+
 ### Upgrade to V3
 
 1. Update the hugo version:

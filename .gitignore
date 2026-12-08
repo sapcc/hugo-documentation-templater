@@ -8,3 +8,6 @@
 /.hugo_build.lock
 
 /.out-of-code-insights
+
+# Hugo module vendor directory
+/_vendor

@@ -1,14 +1,14 @@
 <!-- prettier-ignore -->
 {{/* vim: set filetype=gohtmltmpl shiftwidth=2 tabstop=2 : */}}
 {{ if .Page.Store.Get "hasMermaid" }}
-<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.min.js"></script>
 <script>
   mermaid.initialize({
     startOnLoad: false,
   })
 
   document.addEventListener("DOMContentLoaded", () => {
-    mermaid.init()
+    mermaid.run().catch((err) => console.error("mermaid.run failed:", err))
   })
 </script>
 {{ end }}

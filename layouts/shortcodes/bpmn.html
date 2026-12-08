@@ -29,7 +29,8 @@
   {{- $height = "600" -}}
 {{- end -}}
 
-{{- $id := $file | md5 -}}
+{{- $id := printf "%s-%d" ($file | md5) .Ordinal -}}
+{{- $containerId := printf "canvas-bpmn-%s" $id -}}
 
 <div class="bpmn">
   <div class="bpmn-full-screen-link">
@@ -45,25 +46,27 @@
   </div>
   <div
     class="bpmn-diagram"
-    id="canvas-bpmn-{{ $id }}"
+    id="{{- $containerId -}}"
     style="height: {{ $height }}px;"
   ></div>
   <script>
-    const containerId = "#canvas-bpmn-{{ $id }}"
-    const diagramUrl = "{{ $file }}"
-    const viewer = new BpmnJS({ container: containerId })
-    async function openDiagram(bpmnXML) {
-      try {
-        await viewer.importXML(bpmnXML)
-        const canvas = viewer.get("canvas")
-        canvas.zoom("fit-viewport")
-      } catch (err) {
-        console.error("could not import BPMN 2.0 diagram for container", containerId, err)
+    (() => {
+      const containerId = "#{{- $containerId -}}"
+      const diagramUrl = "{{ $file }}"
+      const viewer = new BpmnJS({ container: containerId })
+      async function openDiagram(bpmnXML) {
+        try {
+          await viewer.importXML(bpmnXML)
+          const canvas = viewer.get("canvas")
+          canvas.zoom("fit-viewport")
+        } catch (err) {
+          console.error("could not import BPMN 2.0 diagram for container", containerId, err)
+        }
       }
-    }
-    $.get(diagramUrl, openDiagram, "text").fail(function(jqXHR, textStatus, errorThrown) {
-      console.error("failed to load BPMN diagram from", diagramUrl, "for container", containerId, textStatus, errorThrown)
-    })
+      $.get(diagramUrl, openDiagram, "text").fail(function(jqXHR, textStatus, errorThrown) {
+        console.error("failed to load BPMN diagram from", diagramUrl, "for container", containerId, textStatus, errorThrown)
+      })
+    })();
   </script>
 </div>
 {{- .Page.Store.Set "hasBpmn" true -}}
